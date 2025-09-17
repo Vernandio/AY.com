@@ -1,0 +1,416 @@
+syntax = "proto3";
+
+package thread;
+
+option go_package = "./proto";
+
+service ThreadService {
+    rpc CreateThread(CreateThreadRequest) returns (CreateThreadResponse);
+    rpc GetAllThread(EmptyRequest) returns (GetThreadResponse);
+    rpc GetThread(GetSpecificThreadRequest) returns (GetSpecificThreadResponse);
+    rpc GetUserThread(GetUserThreadRequest) returns (GetUserThreadResponse);
+    rpc PinThread(PinThreadRequest) returns (PinThreadResponse);
+    rpc UnpinThread(UnpinThreadRequest) returns (UnpinThreadResponse);
+    rpc DeleteThread(DeleteThreadRequest) returns (DeleteThreadResponse);
+
+    rpc CheckVote(CheckVoteRequest) returns (CheckVoteResponse);
+    rpc Vote(VoteRequest) returns (VoteResponse);
+    
+    rpc GetAllBookmark(GetAllBookmarkRequest) returns (GetAllBookmarkResponse);
+    rpc GetBookmark(GetBookmarkRequest) returns (GetBookmarkResponse);
+    rpc SetBookmark(SetBookmarkRequest) returns (SetBookmarkResponse);
+    rpc RemoveBookmark(RemoveBookmarkRequest) returns (RemoveBookmarkResponse);
+
+    rpc GetAllLike(GetAllLikeRequest) returns (GetAllLikeResponse);
+    rpc GetLike(GetLikeRequest) returns (GetLikeResponse);
+    rpc GetLikeByReply(GetLikeByReplyRequest) returns (GetLikeByReplyResponse);
+    rpc GetLikeByThread(GetLikeByThreadRequest) returns (GetLikeByThreadResponse);
+    rpc SetLike(SetLikeRequest) returns (SetLikeResponse);
+    rpc RemoveLikeByThread(RemoveLikeByThreadRequest) returns (RemoveLikeByThreadResponse);
+    rpc RemoveLikeByReply(RemoveLikeByReplyRequest) returns (RemoveLikeByReplyResponse);
+
+    rpc GetAllRepost(GetAllRepostRequest) returns (GetAllRepostResponse);
+    rpc GetRepost(GetRepostRequest) returns (GetRepostResponse);
+    rpc GetRepostCount(GetRepostCountRequest) returns (GetRepostCountResponse);
+    rpc SetRepost(SetRepostRequest) returns (SetRepostResponse);
+    rpc RemoveRepost(RemoveRepostRequest) returns (RemoveRepostResponse);
+
+    rpc CreateReply(CreateReplyRequest) returns (CreateReplyResponse);
+    rpc GetReplyByUser(GetReplyByUserRequest) returns (GetReplyByUserResponse);
+    rpc GetReplyByParent(GetReplyByParentRequest) returns (GetReplyByParentResponse);
+    rpc GetReplyCountByThread(GetReplyCountByThreadRequest) returns (GetReplyCountByThreadResponse);
+    rpc GetUserReply(GetUserReplyRequest) returns (GetUserReplyResponse);
+
+    rpc GetThreadCategories(EmptyRequest) returns (GetThreadCategoriesResponse);
+    rpc CreateThreadCategory(CreateThreadCategoryRequest) returns (BaseResponseThread);
+    rpc UpdateThreadCategory(UpdateThreadCategoryRequest) returns (BaseResponseThread);
+    rpc DeleteThreadCategory(DeleteThreadCategoryRequest) returns (BaseResponseThread);
+}
+
+message GetThreadCategoriesResponse{
+    bool success = 1;
+    string message = 2;
+    repeated string categories = 3;
+}
+
+message CreateThreadCategoryRequest{
+    string category = 1;
+}
+
+message UpdateThreadCategoryRequest{
+    string old_category = 1;
+    string new_category = 2;
+}
+
+message DeleteThreadCategoryRequest{
+    string category = 1;
+}
+
+message BaseResponseThread{
+    bool success = 1;
+    string message = 2;
+}
+
+message EmptyRequest{
+
+}
+
+message Poll{
+    string id = 1;
+    repeated string poll_options = 2;
+    string poll_expire_at = 3;
+}
+
+message Thread {
+    string id = 1;
+    string user_id = 2;
+    string content = 3;
+    repeated string media_urls = 4;
+    bool is_advertisement = 5;
+    string created_at = 6;
+    string reply_permission = 7;
+    string posted_in_community_id = 8;
+    bool pinned = 9;
+    string thread_type = 10;
+    Poll poll = 11;
+    repeated PollOption poll_result = 12; 
+    repeated string categories = 13;
+}
+
+message PollOption {
+    string option = 1;
+    int32 vote_count = 2;
+    double percentage = 3;
+}
+
+message GetSpecificThreadRequest{
+    string thread_id = 1;
+}
+
+message GetSpecificThreadResponse{
+    bool success = 1;
+    string message = 2;
+    Thread thread = 3;
+}
+
+message CreateThreadRequest {
+    string user_id = 1;
+    string content = 2;
+    repeated string media_urls = 3;
+    bool is_advertisement = 4;
+    string scheduled_post_at = 5;
+    string reply_permission = 6;
+    string posted_in_community_id = 7;
+    string thread_type = 8;
+    repeated string poll_options = 9;
+    string poll_expire_at = 10; 
+    repeated string categories = 11;
+}
+
+message CreateThreadResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message GetThreadResponse {
+    bool success = 1;
+    string message = 2;
+    repeated Thread thread = 3;
+}
+
+message GetAllBookmarkRequest{
+    string user_id = 1;
+}
+
+message GetAllBookmarkResponse{
+    bool success = 1;
+    string message = 2;
+    repeated Thread thread = 3;
+}
+
+message GetBookmarkRequest{
+    string user_id = 1;
+    string thread_id = 2;
+}
+
+message GetBookmarkResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message SetBookmarkRequest{
+    string user_id = 1;
+    string thread_id = 2;
+}
+
+message SetBookmarkResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message RemoveBookmarkRequest{
+    string user_id = 1;
+    string thread_id = 2;
+}
+
+message RemoveBookmarkResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message GetAllLikeRequest{
+    string user_id = 1;
+}
+
+message GetAllLikeResponse{
+    bool success = 1;
+    string message = 2;
+    repeated Thread thread = 3;
+}
+
+message GetLikeByThreadRequest{
+    string user_id = 1;
+    string thread_id = 2;
+}
+
+message GetLikeByThreadResponse{
+    bool success = 1;
+    string message = 2;
+    int32 like = 3;
+}
+
+message GetLikeByReplyRequest{
+    string user_id = 1;
+    string reply_id = 2;
+}
+
+message GetLikeByReplyResponse{
+    bool success = 1;
+    string message = 2;
+    int32 like = 3;
+}
+
+message GetLikeRequest{
+    string user_id = 1;
+    string thread_id = 2;
+}
+
+message GetLikeResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message SetLikeRequest{
+    string user_id = 1;
+    string thread_id = 2;
+    string reply_id = 3;
+}
+
+message SetLikeResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message RemoveLikeByThreadRequest{
+    string user_id = 1;
+    string thread_id = 2;
+}
+
+message RemoveLikeByThreadResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message RemoveLikeByReplyRequest{
+    string user_id = 1;
+    string reply_id = 2;
+}
+
+message RemoveLikeByReplyResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message GetAllRepostRequest{
+    string user_id = 1;
+}
+
+message GetAllRepostResponse{
+    bool success = 1;
+    string message = 2;
+    repeated Thread thread = 3;
+}
+
+message GetRepostRequest{
+    string user_id = 1;
+    string thread_id = 2;
+}
+
+message GetRepostResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message SetRepostRequest{
+    string user_id = 1;
+    string thread_id = 2;
+}
+
+message SetRepostResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message GetRepostCountRequest{
+    string thread_id = 1;
+}
+
+message GetRepostCountResponse{
+    bool success = 1;
+    string message = 2;
+    int32 repost = 3;
+}
+
+message RemoveRepostRequest{
+    string user_id = 1;
+    string thread_id = 2;
+}
+
+message RemoveRepostResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message CreateReplyRequest {
+    string user_id = 1;
+    string parent_id = 2;
+    string content = 3;
+    repeated string media_urls = 4;
+    string scheduled_post_at = 5;
+    string thread_type = 6;
+    repeated string poll_options = 7;
+    string poll_expire_at = 8; 
+}
+
+message CreateReplyResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message GetReplyByUserRequest{
+    string user_id = 1;
+}
+
+message GetReplyByUserResponse{
+    bool success = 1;
+    string message = 2;
+    repeated Thread thread = 3;
+}
+
+message GetReplyByParentRequest{
+    string parent_id = 1;
+}
+
+message GetReplyByParentResponse{
+    bool success = 1;
+    string message = 2;
+    repeated Thread thread = 3;
+}
+
+message GetReplyCountByThreadRequest{
+    string thread_id = 1;
+}
+
+message GetReplyCountByThreadResponse{
+    bool success = 1;
+    string message = 2;
+    int32 comment = 3;
+}
+
+message CheckVoteRequest{
+    string poll_id = 1;
+    string user_id = 2;
+}
+
+message CheckVoteResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message VoteRequest{
+    string poll_id = 1;
+    string user_id = 2;
+    string option = 3;
+}
+
+message VoteResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message GetUserThreadRequest{
+    string user_id = 1;
+}
+
+message GetUserThreadResponse{
+    bool success = 1;
+    string message = 2;
+    repeated Thread thread = 3;
+}
+
+message DeleteThreadRequest{
+    string thread_id = 1;
+}
+
+message DeleteThreadResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message PinThreadRequest{
+    string thread_id = 1;
+}
+
+message PinThreadResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message GetUserReplyRequest{
+    string user_id = 1;
+}
+
+message GetUserReplyResponse{
+    bool success = 1;
+    string message = 2;
+    repeated Thread thread = 3;
+}
+
+message UnpinThreadRequest{
+    string thread_id = 1;
+}
+
+message UnpinThreadResponse{
+    bool success = 1;
+    string message = 2;
+}

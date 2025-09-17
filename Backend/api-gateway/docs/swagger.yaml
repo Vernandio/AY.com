@@ -1,0 +1,3425 @@
+basePath: /
+definitions:
+  proto.AddCommunityParticipantRequest:
+    properties:
+      community_id:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.AddCommunityParticipantResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.AddParticipantRequest:
+    properties:
+      chat_id:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.AddParticipantResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.BlockRequest:
+    properties:
+      blocked_id:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.BlockResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.Chat:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      is_group:
+        type: boolean
+      name:
+        type: string
+    type: object
+  proto.ChatParticipant:
+    properties:
+      chat_id:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.CheckBlockResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.CheckFollowResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.CheckFollowerResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.CheckVoteResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.Community:
+    properties:
+      banner:
+        type: string
+      categories:
+        items:
+          type: string
+        type: array
+      created_at:
+        type: string
+      description:
+        type: string
+      icon:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      rules:
+        type: string
+    type: object
+  proto.CommunityParticipant:
+    properties:
+      community_id:
+        type: string
+      joined_at:
+        type: string
+      role:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.CountAllParticipantResponse:
+    properties:
+      count:
+        type: integer
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.CountFollowersResponse:
+    properties:
+      follower:
+        type: integer
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.CountFollowingResponse:
+    properties:
+      following:
+        type: integer
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.CountParticipantByRoleResponse:
+    properties:
+      count:
+        type: integer
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.CreateChatRequest:
+    properties:
+      is_group:
+        type: boolean
+      name:
+        type: string
+      user_id:
+        items:
+          type: string
+        type: array
+    type: object
+  proto.CreateChatResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.CreateCommunityRequest:
+    properties:
+      banner:
+        type: string
+      categories:
+        items:
+          type: string
+        type: array
+      description:
+        type: string
+      icon:
+        type: string
+      name:
+        type: string
+      rules:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.CreateCommunityResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.CreateNotificationSettingRequest:
+    properties:
+      user_id:
+        type: string
+    type: object
+  proto.CreateNotificationSettingResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.CreateReplyRequest:
+    properties:
+      content:
+        type: string
+      media_urls:
+        items:
+          type: string
+        type: array
+      parent_id:
+        type: string
+      poll_expire_at:
+        type: string
+      poll_options:
+        items:
+          type: string
+        type: array
+      scheduled_post_at:
+        type: string
+      thread_type:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.CreateReplyResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.CreateThreadRequest:
+    properties:
+      content:
+        type: string
+      is_advertisement:
+        type: boolean
+      media_urls:
+        items:
+          type: string
+        type: array
+      poll_expire_at:
+        type: string
+      poll_options:
+        items:
+          type: string
+        type: array
+      posted_in_community_id:
+        type: string
+      reply_permission:
+        type: string
+      scheduled_post_at:
+        type: string
+      thread_type:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.CreateThreadResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.DeactivateResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.DecodeJWTRequest:
+    properties:
+      access_token:
+        type: string
+    type: object
+  proto.DecodeJWTResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      user:
+        $ref: '#/definitions/proto.User'
+    type: object
+  proto.DeleteNotificationResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.DeleteThreadResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.EditProfileRequest:
+    properties:
+      banner:
+        type: string
+      bio:
+        type: string
+      date_of_birth:
+        type: string
+      email:
+        type: string
+      gender:
+        type: string
+      name:
+        type: string
+      new_password:
+        type: string
+      old_password:
+        type: string
+      profile_picture:
+        type: string
+      security_answer:
+        type: string
+      security_question:
+        type: string
+      user_id:
+        type: string
+      username:
+        type: string
+    type: object
+  proto.EditProfileResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.FollowRequest:
+    properties:
+      followed_id:
+        type: string
+      follower_id:
+        type: string
+    type: object
+  proto.FollowResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetAllBookmarkResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      thread:
+        items:
+          $ref: '#/definitions/proto.Thread'
+        type: array
+    type: object
+  proto.GetAllCommunityParticipantResponse:
+    properties:
+      message:
+        type: string
+      participants:
+        items:
+          $ref: '#/definitions/proto.CommunityParticipant'
+        type: array
+      success:
+        type: boolean
+    type: object
+  proto.GetAllCommunityResponse:
+    properties:
+      communities:
+        items:
+          $ref: '#/definitions/proto.Community'
+        type: array
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetAllLikeResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      thread:
+        items:
+          $ref: '#/definitions/proto.Thread'
+        type: array
+    type: object
+  proto.GetAllRepostResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      thread:
+        items:
+          $ref: '#/definitions/proto.Thread'
+        type: array
+    type: object
+  proto.GetBlockResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      user:
+        items:
+          $ref: '#/definitions/proto.User'
+        type: array
+    type: object
+  proto.GetBookmarkResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetChatsByUserIDResponse:
+    properties:
+      chats:
+        items:
+          $ref: '#/definitions/proto.Chat'
+        type: array
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetCommunityParticipantResponse:
+    properties:
+      message:
+        type: string
+      participant:
+        $ref: '#/definitions/proto.CommunityParticipant'
+      success:
+        type: boolean
+    type: object
+  proto.GetCommunityResponse:
+    properties:
+      community:
+        $ref: '#/definitions/proto.Community'
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetFriendsResponse:
+    properties:
+      friends:
+        items:
+          $ref: '#/definitions/proto.User'
+        type: array
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetLikeByReplyResponse:
+    properties:
+      like:
+        type: integer
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetLikeByThreadResponse:
+    properties:
+      like:
+        type: integer
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetLikeResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetMessagesByChatIDResponse:
+    properties:
+      message:
+        type: string
+      messages:
+        items:
+          $ref: '#/definitions/proto.Message'
+        type: array
+      success:
+        type: boolean
+    type: object
+  proto.GetNotificationResponse:
+    properties:
+      message:
+        type: string
+      notification:
+        items:
+          $ref: '#/definitions/proto.Notification'
+        type: array
+      success:
+        type: boolean
+    type: object
+  proto.GetParticipantsByChatIDResponse:
+    properties:
+      message:
+        type: string
+      participants:
+        items:
+          $ref: '#/definitions/proto.ChatParticipant'
+        type: array
+      success:
+        type: boolean
+    type: object
+  proto.GetQuestionResponse:
+    properties:
+      message:
+        type: string
+      question:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetReplyByParentResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      thread:
+        items:
+          $ref: '#/definitions/proto.Thread'
+        type: array
+    type: object
+  proto.GetReplyByUserResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      thread:
+        items:
+          $ref: '#/definitions/proto.Thread'
+        type: array
+    type: object
+  proto.GetReplyCountByThreadResponse:
+    properties:
+      comment:
+        type: integer
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetRepostCountResponse:
+    properties:
+      message:
+        type: string
+      repost:
+        type: integer
+      success:
+        type: boolean
+    type: object
+  proto.GetRepostResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetSpecificThreadResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      thread:
+        $ref: '#/definitions/proto.Thread'
+    type: object
+  proto.GetThreadResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      thread:
+        items:
+          $ref: '#/definitions/proto.Thread'
+        type: array
+    type: object
+  proto.GetUserByUsernameResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      user:
+        $ref: '#/definitions/proto.User'
+    type: object
+  proto.GetUserCommunityResponse:
+    properties:
+      communities:
+        items:
+          $ref: '#/definitions/proto.Community'
+        type: array
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.GetUserReplyResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      thread:
+        items:
+          $ref: '#/definitions/proto.Thread'
+        type: array
+    type: object
+  proto.GetUserThreadResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      thread:
+        items:
+          $ref: '#/definitions/proto.Thread'
+        type: array
+    type: object
+  proto.LoginRequest:
+    properties:
+      captcha_token:
+        type: string
+      email:
+        type: string
+      google_id:
+        type: string
+      password:
+        type: string
+    type: object
+  proto.LoginResponse:
+    properties:
+      access_token:
+        type: string
+      message:
+        type: string
+      refresh_token:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.Message:
+    properties:
+      id:
+        type: string
+      media_url:
+        type: string
+      sender_id:
+        type: string
+      sent_at:
+        type: string
+      text:
+        type: string
+      unsent_at:
+        type: string
+    type: object
+  proto.Notification:
+    properties:
+      content:
+        type: string
+      id:
+        type: string
+      item_id:
+        type: string
+      sent_at:
+        type: string
+      type:
+        type: string
+    type: object
+  proto.PinThreadResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.Poll:
+    properties:
+      id:
+        type: string
+      poll_expire_at:
+        type: string
+      poll_options:
+        items:
+          type: string
+        type: array
+    type: object
+  proto.PollOption:
+    properties:
+      option:
+        type: string
+      percentage:
+        type: number
+      vote_count:
+        type: integer
+    type: object
+  proto.RefreshJWTRequest:
+    properties:
+      refresh_token:
+        type: string
+    type: object
+  proto.RefreshJWTResponse:
+    properties:
+      access_token:
+        type: string
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.RegisterRequest:
+    properties:
+      banner:
+        type: string
+      date_of_birth:
+        type: string
+      email:
+        type: string
+      gender:
+        type: string
+      google_id:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+      profile_picture:
+        type: string
+      recaptcha_response:
+        type: string
+      security_answer:
+        type: string
+      security_question:
+        type: string
+      subscribe:
+        type: boolean
+      username:
+        type: string
+    type: object
+  proto.RegisterResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.RemoveBookmarkResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.RemoveCommunityParticipantResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.RemoveLikeByReplyResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.RemoveLikeByThreadResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.RemoveParticipantResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.RemoveRepostResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.ResendCodeRequest:
+    properties:
+      email:
+        type: string
+    type: object
+  proto.ResendCodeResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.ResetPasswordRequest:
+    properties:
+      answer:
+        type: string
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  proto.ResetPasswordResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.SendMessageResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.SetBookmarkRequest:
+    properties:
+      thread_id:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.SetBookmarkResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.SetLikeRequest:
+    properties:
+      reply_id:
+        type: string
+      thread_id:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.SetLikeResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.SetNotificationSettingRequest:
+    properties:
+      is_community:
+        type: boolean
+      is_follow:
+        type: boolean
+      is_like:
+        type: boolean
+      is_mention:
+        type: boolean
+      is_repost:
+        type: boolean
+      user_id:
+        type: string
+    type: object
+  proto.SetNotificationSettingResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.SetPrivateResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.SetRepostRequest:
+    properties:
+      thread_id:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.SetRepostResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.SetRoleRequest:
+    properties:
+      community_id:
+        type: string
+      role:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.SetRoleResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.Thread:
+    properties:
+      content:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      is_advertisement:
+        type: boolean
+      media_urls:
+        items:
+          type: string
+        type: array
+      pinned:
+        type: boolean
+      poll:
+        $ref: '#/definitions/proto.Poll'
+      poll_result:
+        items:
+          $ref: '#/definitions/proto.PollOption'
+        type: array
+      posted_in_community_id:
+        type: string
+      reply_permission:
+        type: string
+      thread_type:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.UnblockResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.UnfollowResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.UnpinThreadResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.UnsendMessageResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.User:
+    properties:
+      banner:
+        type: string
+      bio:
+        type: string
+      created_at:
+        type: string
+      date_of_birth:
+        type: string
+      email:
+        type: string
+      gender:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      is_banned:
+        type: boolean
+      is_private:
+        type: boolean
+      is_subscribe:
+        type: boolean
+      is_verified:
+        type: boolean
+      name:
+        type: string
+      profile_picture:
+        type: string
+      username:
+        type: string
+    type: object
+  proto.VerifyEmailRequest:
+    properties:
+      email:
+        type: string
+      verification_code:
+        type: string
+    type: object
+  proto.VerifyEmailResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  proto.VoteRequest:
+    properties:
+      option:
+        type: string
+      poll_id:
+        type: string
+      user_id:
+        type: string
+    type: object
+  proto.VoteResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  swag_model.ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a sample server for user service
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: AY.com API
+  version: "1.0"
+paths:
+  /block:
+    post:
+      consumes:
+      - application/json
+      description: Block another user from interacting with you
+      parameters:
+      - description: Block request details
+        in: body
+        name: block
+        required: true
+        schema:
+          $ref: '#/definitions/proto.BlockRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.BlockResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Block a user
+      tags:
+      - users
+  /callback:
+    get:
+      description: Handles the callback from Google after authentication
+      responses: {}
+      summary: Google OAuth2 callback
+      tags:
+      - users
+  /chats:
+    post:
+      consumes:
+      - application/json
+      description: Create a new chat (group or private) by providing user IDs
+      parameters:
+      - description: Request Body for Creating Chat
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.CreateChatRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CreateChatResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.CreateChatResponse'
+      summary: Create a new chat
+  /chats/{chatid}/messages:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve all messages from a specific chat by providing the chat
+        ID
+      parameters:
+      - description: Chat ID
+        in: path
+        name: chatid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetMessagesByChatIDResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetMessagesByChatIDResponse'
+      summary: Get all messages in a specific chat
+  /chats/{chatid}/participants:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve the list of participants in a specific chat by providing
+        the chat ID
+      parameters:
+      - description: Chat ID
+        in: path
+        name: chatid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetParticipantsByChatIDResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetParticipantsByChatIDResponse'
+      summary: Get participants in a specific chat
+  /chats/{chatid}/participants/{userid}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove a user from a chat by providing the chat ID and user ID
+      parameters:
+      - description: Chat ID
+        in: path
+        name: chatid
+        required: true
+        type: string
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.RemoveParticipantResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.RemoveParticipantResponse'
+      summary: Remove a participant from a chat
+  /chats/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve all the chats a specific user is part of
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetChatsByUserIDResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetChatsByUserIDResponse'
+      summary: Get all chats for a specific user
+  /chats/messages:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Send a text or media message to a chat
+      parameters:
+      - description: Chat ID
+        in: formData
+        name: chat_id
+        required: true
+        type: string
+      - description: Sender ID
+        in: formData
+        name: sender_id
+        required: true
+        type: string
+      - description: Message Text
+        in: formData
+        name: text
+        required: true
+        type: string
+      - description: Media File
+        in: formData
+        name: media
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.SendMessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.SendMessageResponse'
+      summary: Send a message to a chat
+  /chats/messages/{messageid}/unsend:
+    delete:
+      consumes:
+      - application/json
+      description: Unsend a previously sent message by providing the message ID
+      parameters:
+      - description: Message ID to Unsend
+        in: path
+        name: messageid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.UnsendMessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.UnsendMessageResponse'
+      summary: Unsend a message
+  /chats/participants:
+    post:
+      consumes:
+      - application/json
+      description: Add a user to an existing chat by providing the chat ID and user
+        ID
+      parameters:
+      - description: Request Body for Adding Participant
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.AddParticipantRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.AddParticipantResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.AddParticipantResponse'
+      summary: Add a participant to a chat
+  /check-block/{userid}/{blockedid}:
+    get:
+      consumes:
+      - application/json
+      description: Check if a specific user has blocked another user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Blocked ID
+        in: path
+        name: blockedid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CheckBlockResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Check if a user is blocked
+      tags:
+      - users
+  /check-follow/{followerid}/{followedid}:
+    get:
+      consumes:
+      - application/json
+      description: Check if a user follows a specific user
+      parameters:
+      - description: Follower ID
+        in: path
+        name: followerid
+        required: true
+        type: string
+      - description: Followed ID
+        in: path
+        name: followedid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CheckFollowResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Check if a user follows another user
+      tags:
+      - users
+  /check-follower/{userid}/{followerid}:
+    get:
+      consumes:
+      - application/json
+      description: Check if a user follows a specific user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Follower ID
+        in: path
+        name: followerid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CheckFollowerResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Check if a user is a follower
+      tags:
+      - users
+  /check-user/{email}:
+    get:
+      consumes:
+      - application/json
+      description: Checking the user by email
+      parameters:
+      - description: User email
+        in: path
+        name: email
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetQuestionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Check user's email in the database
+      tags:
+      - users
+  /check-vote/{userid}/{pollid}:
+    get:
+      consumes:
+      - application/json
+      description: Allows a user to check if they have voted on a specific poll
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Poll ID
+        in: path
+        name: pollid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CheckVoteResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.CheckVoteResponse'
+      summary: Check if a user has voted on a poll
+      tags:
+      - threads
+  /communities:
+    get:
+      consumes:
+      - application/json
+      description: Get all communities in the system
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetAllCommunityResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetAllCommunityResponse'
+      summary: Get all communities
+    post:
+      consumes:
+      - application/json
+      description: Create a new community by providing name, description, icon, banner,
+        categories, and rules
+      parameters:
+      - description: Request Body for Creating Community
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.CreateCommunityRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CreateCommunityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.CreateCommunityResponse'
+      summary: Create a new community
+  /communities/{communityid}:
+    get:
+      consumes:
+      - application/json
+      description: Get a specific community by its ID
+      parameters:
+      - description: Community ID
+        in: path
+        name: communityid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetCommunityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetCommunityResponse'
+      summary: Get a community by ID
+  /communities/participants:
+    post:
+      consumes:
+      - application/json
+      description: Add a user as a participant in a community
+      parameters:
+      - description: Request Body for Adding Participant
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.AddCommunityParticipantRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.AddCommunityParticipantResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.AddCommunityParticipantResponse'
+      summary: Add a participant to a community
+  /communities/participants/{communityid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve all participants from a specific community
+      parameters:
+      - description: Community ID
+        in: path
+        name: communityid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetAllCommunityParticipantResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetAllCommunityParticipantResponse'
+      summary: Get all participants from a community
+  /communities/participants/{communityid}/{userid}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove a user as a participant in a community
+      parameters:
+      - description: Community ID
+        in: path
+        name: communityid
+        required: true
+        type: string
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.RemoveCommunityParticipantResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.RemoveCommunityParticipantResponse'
+      summary: Remove a participant from a community
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a participant from a community by community ID and user
+        ID
+      parameters:
+      - description: Community ID
+        in: path
+        name: communityid
+        required: true
+        type: string
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetCommunityParticipantResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetCommunityParticipantResponse'
+      summary: Get a participant from a community
+  /communities/participants/count/{communityid}:
+    get:
+      consumes:
+      - application/json
+      description: Count the total number of participants in a community
+      parameters:
+      - description: Community ID
+        in: path
+        name: communityid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CountAllParticipantResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.CountAllParticipantResponse'
+      summary: Count all participants in a community
+  /communities/participants/count/role/{communityid}/{role}:
+    get:
+      consumes:
+      - application/json
+      description: Count the number of participants with a specific role in a community
+      parameters:
+      - description: Community ID
+        in: path
+        name: communityid
+        required: true
+        type: string
+      - description: Role
+        in: path
+        name: role
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CountParticipantByRoleResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.CountParticipantByRoleResponse'
+      summary: Count participants in a community by role
+  /communities/participants/role:
+    patch:
+      consumes:
+      - application/json
+      description: Set a specific role for a user in a community
+      parameters:
+      - description: Request Body for Setting Role
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.SetRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.SetRoleResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.SetRoleResponse'
+      summary: Set a role for a participant
+  /count-follower/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Get the number of followers for a user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CountFollowersResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Count number of followers
+      tags:
+      - users
+  /count-following/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Get the number of following for a user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CountFollowingResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Count number of following
+      tags:
+      - users
+  /create-bookmark:
+    post:
+      consumes:
+      - application/json
+      description: Allows a user to create a bookmark for a specific thread
+      parameters:
+      - description: Bookmark Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.SetBookmarkRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.SetBookmarkResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.SetBookmarkResponse'
+      summary: Create a bookmark for a thread
+      tags:
+      - threads
+  /create-notification-setting:
+    post:
+      consumes:
+      - application/json
+      description: Create notification settings like "like", "repost", etc.
+      parameters:
+      - description: Request Body for Creating Notification Settings
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.CreateNotificationSettingRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CreateNotificationSettingResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.CreateNotificationSettingResponse'
+      summary: Create notification settings for a user
+  /create-reply:
+    post:
+      consumes:
+      - application/json
+      description: Allows a user to reply to a thread, possibly with media and poll
+        options
+      parameters:
+      - description: Reply request data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.CreateReplyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CreateReplyResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.CreateReplyResponse'
+      summary: Create a new reply to a thread
+      tags:
+      - threads
+  /create-repost:
+    post:
+      consumes:
+      - application/json
+      description: Allows a user to repost a thread
+      parameters:
+      - description: Repost Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.SetRepostRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.SetRepostResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.SetRepostResponse'
+      summary: Create a repost for a thread
+      tags:
+      - threads
+  /create-thread:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new thread in the system
+      parameters:
+      - description: Thread data
+        in: body
+        name: thread
+        required: true
+        schema:
+          $ref: '#/definitions/proto.CreateThreadRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CreateThreadResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Create a new thread
+      tags:
+      - threads
+  /deactivate/{userid}:
+    post:
+      consumes:
+      - application/json
+      description: Deactivate the user's account based on user ID
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.DeactivateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Deactivate user account
+      tags:
+      - users
+  /decode-jwt:
+    post:
+      consumes:
+      - application/json
+      description: Decodes a JWT token and returns the user information
+      parameters:
+      - description: JWT token to decode
+        in: body
+        name: token
+        required: true
+        schema:
+          $ref: '#/definitions/proto.DecodeJWTRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.DecodeJWTResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Decode JWT token
+      tags:
+      - users
+  /delete-notification/{userid}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a specific notification by its ID
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.DeleteNotificationResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.DeleteNotificationResponse'
+      summary: Delete a notification
+  /delete-thread/{threadid}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a specific thread by its ID
+      parameters:
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.DeleteThreadResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.DeleteThreadResponse'
+      summary: Delete a thread by its ID
+      tags:
+      - threads
+  /edit-profile:
+    post:
+      consumes:
+      - application/json
+      description: Allows users to edit their profile details
+      parameters:
+      - description: Profile edit info
+        in: body
+        name: profile
+        required: true
+        schema:
+          $ref: '#/definitions/proto.EditProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.EditProfileResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Edit user profile
+      tags:
+      - users
+  /face-detection:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload an image to detect if it contains a face
+      parameters:
+      - description: Image file to analyze
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 'message: Face or Not Face'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: 'error: Invalid request'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'error: Server error'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Detect faces in an image
+      tags:
+      - Face Detection
+  /follow:
+    post:
+      consumes:
+      - application/json
+      description: Allows a user to follow another user
+      parameters:
+      - description: Follow request details
+        in: body
+        name: follow
+        required: true
+        schema:
+          $ref: '#/definitions/proto.FollowRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.FollowResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Follow a user
+      tags:
+      - users
+  /get-all-bookmark/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve all bookmarks created by a user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetAllBookmarkResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetAllBookmarkResponse'
+      summary: Get all bookmarks for a specific user
+      tags:
+      - threads
+  /get-all-like/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve all threads liked by a specific user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetAllLikeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetAllLikeResponse'
+      summary: Get all likes for a specific user
+      tags:
+      - threads
+  /get-all-repost/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve all threads reposted by a specific user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetAllRepostResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetAllRepostResponse'
+      summary: Get all reposted threads by a user
+      tags:
+      - threads
+  /get-block/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a list of users that have been blocked
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetBlockResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Get blocked users list
+      tags:
+      - users
+  /get-bookmark/{userid}/{threadid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a specific bookmark based on user ID and thread ID
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetBookmarkResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetBookmarkResponse'
+      summary: Get a specific bookmark for a user and thread
+      tags:
+      - threads
+  /get-friends/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of friends for a specific user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetFriendsResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Get user's friends
+      tags:
+      - users
+  /get-like-count-by-reply/{replyid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve the number of likes for a specific reply
+      parameters:
+      - description: Reply ID
+        in: path
+        name: replyid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetLikeByReplyResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetLikeByReplyResponse'
+      summary: Get like count for a specific reply
+      tags:
+      - threads
+  /get-like-count/{threadid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve the like count for a specific thread
+      parameters:
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetLikeByThreadResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetLikeByThreadResponse'
+      summary: Get the like count for a thread
+      tags:
+      - threads
+  /get-like/{userid}/{threadid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve if a user has liked a specific thread by providing the
+        user ID and thread ID
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetLikeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetLikeResponse'
+      summary: Get like for a specific user and thread
+      tags:
+      - threads
+  /get-notification-setting/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve notification settings like "like", "repost", etc. for
+        a user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CreateNotificationSettingResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.CreateNotificationSettingResponse'
+      summary: Get notification settings for a user
+  /get-notification/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve notifications for a specific user by user ID
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetNotificationResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetNotificationResponse'
+      summary: Get all notifications for a user
+  /get-reply-by-parent/{threadid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve all replies to a specific thread
+      parameters:
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetReplyByParentResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetReplyByParentResponse'
+      summary: Get replies by parent thread ID
+      tags:
+      - threads
+  /get-reply-by-user/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve all the replies made by a specific user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetReplyByUserResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetReplyByUserResponse'
+      summary: Get all replies by a specific user
+      tags:
+      - threads
+  /get-reply-count/{threadid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve the number of replies for a thread
+      parameters:
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetReplyCountByThreadResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetReplyCountByThreadResponse'
+      summary: Get reply count for a specific thread
+      tags:
+      - threads
+  /get-repost-count/{threadid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve the number of reposts for a specific thread
+      parameters:
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetRepostCountResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetRepostCountResponse'
+      summary: Get repost count for a thread
+      tags:
+      - threads
+  /get-repost/{userid}/{threadid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve whether a specific user has reposted a thread
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetRepostResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetRepostResponse'
+      summary: Get repost for a specific user and thread
+      tags:
+      - threads
+  /get-thread:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a list of all threads
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetThreadResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Get all threads
+      tags:
+      - threads
+  /get-thread/{threadid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a thread by its ID
+      parameters:
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetSpecificThreadResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetSpecificThreadResponse'
+      summary: Get a specific thread by its ID
+      tags:
+      - threads
+  /get-user-by-username/{username}:
+    get:
+      consumes:
+      - application/json
+      description: Get user by username
+      parameters:
+      - description: Username
+        in: path
+        name: username
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetUserByUsernameResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Get user data by username
+      tags:
+      - users
+  /get-user-reply/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve all replies made by a user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetUserReplyResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetUserReplyResponse'
+      summary: Get all replies by a specific user
+      tags:
+      - threads
+  /get-user-thread/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve all threads created by a specific user by providing the
+        user ID
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetUserThreadResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetUserThreadResponse'
+      summary: Get all threads by a specific user
+      tags:
+      - threads
+  /get-user/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Getting user by id
+      parameters:
+      - description: User Id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetQuestionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Get user data in the database
+      tags:
+      - users
+  /google:
+    get:
+      description: Logs in the user with Google OAuth2
+      responses: {}
+      summary: Google OAuth login/register
+      tags:
+      - users
+  /like:
+    post:
+      consumes:
+      - application/json
+      description: Like a thread
+      parameters:
+      - description: Like request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.SetLikeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.SetLikeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.SetLikeResponse'
+      summary: Create a like on a thread
+      tags:
+      - threads
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user with email, password, and captcha token
+      parameters:
+      - description: Login credentials
+        in: body
+        name: login
+        required: true
+        schema:
+          $ref: '#/definitions/proto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.LoginResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Login an existing user
+      tags:
+      - users
+  /pin-thread/{threadid}:
+    post:
+      consumes:
+      - application/json
+      description: Pin a thread to the top of the feed
+      parameters:
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.PinThreadResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.PinThreadResponse'
+      summary: Pin a specific thread
+      tags:
+      - threads
+  /refresh-jwt:
+    post:
+      consumes:
+      - application/json
+      description: Refresh an expired JWT token using a refresh token
+      parameters:
+      - description: Refresh JWT details
+        in: body
+        name: refresh
+        required: true
+        schema:
+          $ref: '#/definitions/proto.RefreshJWTRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.RefreshJWTResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Refresh JWT token
+      tags:
+      - users
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user account by email, password, and other details
+      parameters:
+      - description: Register Info
+        in: body
+        name: register
+        required: true
+        schema:
+          $ref: '#/definitions/proto.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.RegisterResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Register a new user
+      tags:
+      - users
+  /remove-bookmark/{userid}/{threadid}:
+    delete:
+      consumes:
+      - application/json
+      description: Allows a user to remove a bookmark for a specific thread
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.RemoveBookmarkResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.RemoveBookmarkResponse'
+      summary: Remove a bookmark for a user and thread
+      tags:
+      - threads
+  /remove-like-by-reply/{userid}/{replyid}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove a like from a reply for a specific user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Reply ID
+        in: path
+        name: replyid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.RemoveLikeByReplyResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.RemoveLikeByReplyResponse'
+      summary: Remove like from a specific reply
+      tags:
+      - threads
+  /remove-like-by-thread/{userid}/{threadid}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove a like from a thread for a specific user
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.RemoveLikeByThreadResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.RemoveLikeByThreadResponse'
+      summary: Remove like from a specific thread
+      tags:
+      - threads
+  /remove-repost/{userid}/{threadid}:
+    delete:
+      consumes:
+      - application/json
+      description: Allows a user to remove a repost for a specific thread
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.RemoveRepostResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.RemoveRepostResponse'
+      summary: Remove repost for a specific user and thread
+      tags:
+      - threads
+  /resend-code:
+    post:
+      consumes:
+      - application/json
+      description: Resend verification code to the user's email
+      parameters:
+      - description: Resent Code Request details
+        in: body
+        name: reset
+        required: true
+        schema:
+          $ref: '#/definitions/proto.ResendCodeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.ResendCodeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Resend code to user's email
+      tags:
+      - users
+  /reset-password:
+    post:
+      consumes:
+      - application/json
+      description: Reset the user's password by verifying the security answer
+      parameters:
+      - description: Reset password details
+        in: body
+        name: reset
+        required: true
+        schema:
+          $ref: '#/definitions/proto.ResetPasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.ResetPasswordResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Reset user password
+      tags:
+      - users
+  /security-question/{email}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve the user's security question by email
+      parameters:
+      - description: User email
+        in: path
+        name: email
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetQuestionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Get the security question for password reset
+      tags:
+      - users
+  /send-notification:
+    post:
+      consumes:
+      - application/json
+      description: Send a notification to a user with content
+      parameters:
+      - description: Request Body for Sending Notification
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.CreateNotificationSettingRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.CreateNotificationSettingResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.CreateNotificationSettingResponse'
+      summary: Send a notification to a user
+  /set-private/{userid}/{private}:
+    post:
+      consumes:
+      - application/json
+      description: Set the user's profile to private or public
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Private status
+        in: path
+        name: private
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.SetPrivateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Set user profile as private
+      tags:
+      - users
+  /unblock/{userid}/{blockedid}:
+    post:
+      consumes:
+      - application/json
+      description: Unblock a user that you previously blocked
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      - description: Blocked ID
+        in: path
+        name: blockedid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.UnblockResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Unblock a user
+      tags:
+      - users
+  /unfollow/{followerid}/{followedid}:
+    post:
+      consumes:
+      - application/json
+      description: Allows a user to unfollow another user
+      parameters:
+      - description: Follower ID
+        in: path
+        name: followerid
+        required: true
+        type: string
+      - description: Followed ID
+        in: path
+        name: followedid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.UnfollowResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Unfollow a user
+      tags:
+      - users
+  /unpin-thread/{threadid}:
+    post:
+      consumes:
+      - application/json
+      description: Unpin a thread from the top of the feed
+      parameters:
+      - description: Thread ID
+        in: path
+        name: threadid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.UnpinThreadResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.UnpinThreadResponse'
+      summary: Unpin a specific thread
+      tags:
+      - threads
+  /update-notification-setting:
+    patch:
+      consumes:
+      - application/json
+      description: Update settings like "like", "repost", etc. for a user
+      parameters:
+      - description: Request Body for Updating Notification Settings
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.SetNotificationSettingRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.SetNotificationSettingResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.SetNotificationSettingResponse'
+      summary: Update notification settings for a user
+  /user-communities/{userid}:
+    get:
+      consumes:
+      - application/json
+      description: Get all communities for a user based on user ID
+      parameters:
+      - description: User ID
+        in: path
+        name: userid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.GetUserCommunityResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.GetUserCommunityResponse'
+      summary: Get all communities a user is part of
+  /verify-email:
+    post:
+      consumes:
+      - application/json
+      description: Verify the email using the provided verification code
+      parameters:
+      - description: Email verification details
+        in: body
+        name: verify
+        required: true
+        schema:
+          $ref: '#/definitions/proto.VerifyEmailRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.VerifyEmailResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+      summary: Verify user's email address
+      tags:
+      - users
+  /vote:
+    post:
+      consumes:
+      - application/json
+      description: Allows a user to vote on a poll option within a thread
+      parameters:
+      - description: Vote request data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/proto.VoteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/proto.VoteResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/swag_model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/proto.VoteResponse'
+      summary: Vote on a poll in a thread
+      tags:
+      - threads
+swagger: "2.0"

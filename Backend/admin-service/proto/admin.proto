@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package admin;
+
+option go_package = "./proto";
+
+service AdminService {
+    rpc CreatePremium(CreatePremiumRequest) returns (BaseResponse);
+    rpc UpdatePremium(UpdatePremiumStatusRequest) returns (BaseResponse);
+    rpc GetAllPremium(EmptyRequestAdmin) returns (GetAllPremiumResponse);
+
+    rpc CreateReport(CreateReportRequest) returns (BaseResponse);
+    rpc UpdateReport(UpdateReportStatusRequest) returns (BaseResponse);
+    rpc GetAllReport(EmptyRequestAdmin) returns (GetAllReportResponse);
+}
+
+message BaseResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message EmptyRequestAdmin {}
+
+message PremiumRequest {
+    string id = 1;
+    string user_id = 2;
+    string reason = 3;
+    string face = 4;
+    string status = 5;
+    string identity_card = 6;
+}
+
+message CreatePremiumRequest {
+    string user_id = 1;
+    string reason = 2;
+    string face = 3;
+    string identity_card = 4;
+}
+
+message UpdatePremiumStatusRequest {
+    string id = 1;
+    string status = 2;
+}
+
+message GetAllPremiumResponse {
+    bool success = 1;
+    string message = 2;
+    repeated PremiumRequest requests = 3;
+}
+
+message ReportRequest {
+    string id = 1;
+    string reporter_id = 2;
+    string reported_id = 3;
+    string reason = 4;
+    string status = 5;
+}
+
+message CreateReportRequest {
+    string reporter_id = 1;
+    string reported_id = 2;
+    string reason = 3;
+}
+
+message UpdateReportStatusRequest {
+    string id = 1;
+    string status = 2;
+}
+
+message GetAllReportResponse {
+    bool success = 1;
+    string message = 2;
+    repeated ReportRequest requests = 3;
+}

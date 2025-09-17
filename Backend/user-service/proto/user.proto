@@ -1,0 +1,383 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "./proto";
+
+service UserService {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc EditProfile(EditProfileRequest) returns (EditProfileResponse);
+  rpc VerifyEmail(VerifyEmailRequest) returns (VerifyEmailResponse);
+  rpc GetQuestion(GetQuestionRequest) returns (GetQuestionResponse);
+  rpc ResetPassword(ResetPasswordRequest) returns (ResetPasswordResponse);
+  rpc CheckUserByEmail(GetUserByEmailRequest) returns (GetUserByEmailResponse);
+  rpc GetUserById(GetUserByIdRequest) returns (GetUserByIdResponse);
+  rpc ResendCode(ResendCodeRequest) returns (ResendCodeResponse);
+  rpc DecodeJWT(DecodeJWTRequest) returns (DecodeJWTResponse);
+  rpc RefreshJWT(RefreshJWTRequest) returns (RefreshJWTResponse);
+  rpc Deactivate(DeactivateRequest) returns (DeactivateResponse);
+  rpc SetPrivate(SetPrivateRequest) returns (SetPrivateResponse);
+  rpc GetAllUser(GetAllUserRequest) returns (GetAllUserResponse);
+
+  rpc Follow(FollowRequest) returns (FollowResponse);
+  rpc Unfollow(UnfollowRequest) returns (UnfollowResponse);
+  rpc CountFollowers(CountFollowersRequest) returns (CountFollowersResponse);
+  rpc CountFollowing(CountFollowingRequest) returns (CountFollowingResponse);
+  rpc CheckFollow(CheckFollowRequest) returns (CheckFollowResponse);
+  rpc GetFriends(GetFriendsRequest) returns (GetFriendsResponse);
+
+  rpc Block(BlockRequest) returns (BlockResponse);
+  rpc Unblock(UnblockRequest) returns (UnblockResponse);
+  rpc GetBlock(GetBlockRequest) returns (GetBlockResponse);
+  rpc CheckBlock(CheckBlockRequest) returns (CheckBlockResponse);
+
+  rpc Ban(BanRequest) returns (BanResponse);
+  rpc Unban(UnbanRequest) returns (UnbanResponse);
+
+  rpc CheckFollower(CheckFollowerRequest) returns (CheckFollowerResponse);
+  rpc GetUserByUsername(GetUserByUsernameRequest) returns (GetUserByUsernameResponse);
+
+  rpc NewsLetter(NewsLetterRequest) returns (NewsLetterResponse);
+
+  rpc VerifyUser(VerifyUserRequest) returns (VerifyUserResponse);
+}
+
+message NewsLetterRequest{
+  string message = 1;
+}
+
+message VerifyUserRequest{
+  string id = 1;
+}
+
+message VerifyUserResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message NewsLetterResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message GetAllUserRequest{
+
+}
+
+message GetAllUserResponse{
+  bool success = 1;
+  string message = 2;
+  repeated User users = 3;
+}
+
+message BanRequest{
+  string id = 1;
+}
+
+message BanResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message UnbanRequest{
+  string id = 1;
+}
+
+message UnbanResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message User {
+  string id = 1;
+  string name = 2;
+  string username = 3;
+  string email = 4;
+  string gender = 5;
+  string profile_picture = 6;
+  string banner = 7;
+  string date_of_birth = 8;  
+  bool is_verified = 9;
+  bool is_active = 10;
+  bool is_banned = 11;
+  bool is_private = 12;
+  string bio = 13;
+  string created_at = 14;
+  bool is_subscribe = 15;
+  bool is_admin = 16;
+}
+
+message RegisterRequest {
+  string name = 1;
+  string username = 2;
+  string email = 3;
+  string password = 4;
+  string gender = 5;
+  string profile_picture = 6;
+  string banner = 7;
+  string date_of_birth = 8;
+  string security_question = 9;
+  string security_answer = 10;
+  bool subscribe = 11;
+  string recaptcha_response = 12;
+  string google_id = 13;
+}
+
+message RegisterResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message EditProfileRequest {
+  string user_id = 1;
+  string name = 2;
+  string username = 3;
+  string email = 4;
+  string old_password = 5;
+  string new_password = 6;
+  string gender = 7;
+  string profile_picture = 8;
+  string banner = 9;
+  string date_of_birth = 10;
+  string bio = 11;
+  string security_question = 12;
+  string security_answer = 13;
+}
+
+message EditProfileResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+  string captcha_token = 3;
+  string google_id = 4;
+}
+
+message LoginResponse {
+  bool success = 1;
+  string message = 2;
+  string access_token = 3;
+  string refresh_token = 4;
+}
+
+message VerifyEmailRequest {
+  string email = 1;
+  string verification_code = 2;
+}
+
+message VerifyEmailResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message GetQuestionRequest{
+  string email = 1;
+}
+
+message GetQuestionResponse{
+  bool success = 1;
+  string message = 2;
+  string question = 3;
+}
+
+message ResetPasswordRequest {
+  string email = 1;
+  string answer = 2;
+  string password = 3;
+}
+
+message ResetPasswordResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message GetUserByEmailRequest{
+  string email = 1;
+}
+
+message GetUserByEmailResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message GetUserByIdRequest{
+  string id = 1;
+}
+
+message GetUserByIdResponse{
+  bool success = 1;
+  string message = 2;
+  User user = 3;
+}
+
+message ResendCodeRequest{
+  string email = 1;
+}
+
+message ResendCodeResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message DecodeJWTRequest{
+  string access_token = 1;
+}
+
+message DecodeJWTResponse{
+  bool success = 1;
+  string message = 2;
+  User user = 3;
+}
+
+message RefreshJWTRequest{
+  string refresh_token = 1;
+}
+
+message RefreshJWTResponse{
+  bool success = 1;
+  string message = 2;
+  string access_token = 3;
+}
+
+message DeactivateRequest{
+  string user_id = 1;
+}
+
+message DeactivateResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message SetPrivateRequest{
+  string user_id = 1;
+  bool private = 2;
+}
+
+message SetPrivateResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message FollowRequest{
+  string follower_id = 1;
+  string followed_id = 2;
+}
+
+message FollowResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message UnfollowRequest{
+  string follower_id = 1;
+  string followed_id = 2;
+}
+
+message UnfollowResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message CountFollowersRequest{
+  string user_id = 1;
+}
+
+message CountFollowersResponse{
+  bool success = 1;
+  string message = 2;
+  int32 follower = 3;
+}
+
+message CountFollowingRequest{
+  string user_id = 1;
+}
+
+message CountFollowingResponse{
+  bool success = 1;
+  string message = 2;
+  int32 following = 3;
+}
+
+message CheckFollowRequest{
+  string follower_id = 1;
+  string followed_id = 2;
+}
+
+message CheckFollowResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message GetFriendsRequest{
+  string user_id = 1;
+}
+
+message GetFriendsResponse{
+  bool success = 1;
+  string message = 2;
+  repeated User friends = 3;
+}
+
+message CheckFollowerRequest{
+  string user_id = 1;
+  string follower_id = 2;
+}
+
+message CheckFollowerResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message GetUserByUsernameRequest{
+  string username = 1;
+}
+
+message GetUserByUsernameResponse{
+  bool success = 1;
+  string message = 2;
+  User user = 3;
+}
+
+message BlockRequest{
+  string user_id = 1;
+  string blocked_id = 2;
+}
+
+message BlockResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message UnblockRequest{
+  string user_id = 1;
+  string blocked_id = 2;
+}
+
+message UnblockResponse{
+  bool success = 1;
+  string message = 2;
+}
+
+message GetBlockRequest{
+  string user_id = 1;
+}
+
+message GetBlockResponse{
+  bool success = 1;
+  string message = 2;
+  repeated User user = 3;
+}
+
+message CheckBlockRequest{
+  string blocker_id = 1;
+  string blocked_id = 2;
+}
+
+message CheckBlockResponse{
+  bool success = 1;
+  string message = 2;
+}

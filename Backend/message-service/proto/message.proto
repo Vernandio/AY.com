@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+package message;
+
+option go_package = "./proto";
+
+service MessageService {
+    rpc CreateChat (CreateChatRequest) returns (CreateChatResponse);
+    rpc GetChatsByUserID (GetChatsByUserIDRequest) returns (GetChatsByUserIDResponse);
+    rpc GetParticipantsByChatID (GetParticipantsByChatIDRequest) returns (GetParticipantsByChatIDResponse);
+    rpc AddParticipant (AddParticipantRequest) returns (AddParticipantResponse);
+    rpc RemoveParticipant (RemoveParticipantRequest) returns (RemoveParticipantResponse);
+    rpc GetMessagesByChatID (GetMessagesByChatIDRequest) returns (GetMessagesByChatIDResponse);
+    rpc SendMessage (SendMessageRequest) returns (SendMessageResponse);
+    rpc UnsendMessage (UnsendMessageRequest) returns (UnsendMessageResponse);
+}
+
+message CreateChatRequest {
+    repeated string user_id = 1;
+    bool is_group = 2;
+    string name = 3;
+}
+
+message CreateChatResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message GetChatsByUserIDRequest {
+    string user_id = 1;
+}
+
+message GetChatsByUserIDResponse {
+    bool success = 1;
+    string message = 2;
+    repeated Chat chats = 3;
+}
+
+message GetParticipantsByChatIDRequest {
+    string chat_id = 1;
+}
+
+message GetParticipantsByChatIDResponse {
+    bool success = 1;
+    string message = 2;
+    repeated ChatParticipant participants = 3;
+}
+
+message AddParticipantRequest {
+    string chat_id = 1;
+    string user_id = 2;
+}
+
+message AddParticipantResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message RemoveParticipantRequest {
+    string chat_id = 1;
+    string user_id = 2;
+}
+
+message RemoveParticipantResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message GetMessagesByChatIDRequest {
+    string chat_id = 1;
+}
+
+message GetMessagesByChatIDResponse {
+    bool success = 1;
+    string message = 2;
+    repeated Message messages = 3;
+}
+
+message SendMessageRequest {
+    string chat_id = 1;
+    string sender_id = 2;
+    string text = 3;
+    string media_url = 4;
+}
+
+message SendMessageResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message UnsendMessageRequest {
+    string message_id = 1;
+}
+
+message UnsendMessageResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message Chat {
+    string id = 1;
+    string created_at = 2;
+    bool is_group = 3;
+    string name = 4;
+}
+
+message ChatParticipant {
+    string chat_id = 1;
+    string user_id = 2;
+}
+
+message Message {
+    string id = 1;
+    string sender_id = 2;
+    string text = 3;
+    string sent_at = 4;
+    string unsent_at = 5;
+    string media_url = 6;
+}

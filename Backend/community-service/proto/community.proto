@@ -1,0 +1,196 @@
+syntax = "proto3";
+
+package community;
+
+option go_package = "./proto";
+
+service CommunityService {
+    rpc CreateCommunity(CreateCommunityRequest) returns (CreateCommunityResponse);
+    rpc GetAllCommunity(GetAllCommunityRequest) returns (GetAllCommunityResponse);
+    rpc GetCommunity(GetCommunityRequest) returns (GetCommunityResponse);
+    rpc GetUserCommunity(GetUserCommunityRequest) returns (GetUserCommunityResponse);
+    rpc AddCommunityParticipant(AddCommunityParticipantRequest) returns (AddCommunityParticipantResponse);
+    rpc RemoveCommunityParticipant(RemoveCommunityParticipantRequest) returns (RemoveCommunityParticipantResponse);
+    rpc GetCommunityParticipant(GetCommunityParticipantRequest) returns (GetCommunityParticipantResponse);
+    rpc GetAllCommunityParticipant(GetAllCommunityParticipantRequest) returns (GetAllCommunityParticipantResponse);
+    rpc SetRole(SetRoleRequest) returns (SetRoleResponse);
+    rpc CountAllParticipant(CountAllParticipantRequest) returns (CountAllParticipantResponse);
+    rpc CountParticipantByRole(CountParticipantByRoleRequest) returns (CountParticipantByRoleResponse);
+
+    rpc GetCommunityCategories(EmptyRequestCommunity) returns (GetCommunityCategoriesResponse);
+    rpc CreateCommunityCategory(CreateCommunityCategoryRequest) returns (BaseResponseCommunity);
+    rpc UpdateCommunityCategory(UpdateCommunityCategoryRequest) returns (BaseResponseCommunity);
+    rpc DeleteCommunityCategory(DeleteCommunityCategoryRequest) returns (BaseResponseCommunity);
+
+    rpc ApproveCommunity(ApproveCommunityRequest) returns (BaseResponseCommunity);
+    rpc RejectCommunity(RejectCommunityRequest) returns (BaseResponseCommunity);
+}
+
+message ApproveCommunityRequest{
+    string community_id = 1;
+}
+
+message RejectCommunityRequest{
+    string community_id = 1;
+}
+
+message EmptyRequestCommunity{}
+
+message GetCommunityCategoriesResponse{
+    bool success = 1;
+    string message = 2;
+    repeated string categories = 3;
+}
+
+message CreateCommunityCategoryRequest{
+    string category = 1;
+}
+
+message UpdateCommunityCategoryRequest{
+    string old_category = 1;
+    string new_category = 2;
+}
+
+message DeleteCommunityCategoryRequest{
+    string category = 1;
+}
+
+message BaseResponseCommunity{
+    bool success = 1;
+    string message = 2;
+}
+
+message Community{
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    string icon = 4;
+    string banner = 5;
+    repeated string categories = 6;
+    string rules = 7;
+    string created_at = 8;
+    bool review = 9;
+}
+
+message CommunityParticipant {
+    string community_id = 1;
+    string user_id = 2;
+    string role = 3;
+    string joined_at = 4;
+}
+
+message CreateCommunityRequest {
+    string name = 1;
+    string description = 2;
+    string icon = 3;
+    string banner = 4;
+    repeated string categories = 5;
+    string rules = 6;
+    string user_id = 7;
+}
+
+message CreateCommunityResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message GetAllCommunityRequest {}
+
+message GetAllCommunityResponse {
+    bool success = 1;
+    string message = 2;
+    repeated Community communities = 3;
+}
+
+message GetCommunityRequest {
+    string community_id = 1;
+}
+
+message GetCommunityResponse {
+    bool success = 1;
+    string message = 2;
+    Community community = 3;
+}
+
+message GetUserCommunityRequest {
+    string user_id = 1;
+}
+
+message GetUserCommunityResponse {
+    bool success = 1;
+    string message = 2;
+    repeated Community communities = 3;
+}
+
+message AddCommunityParticipantRequest {
+    string community_id = 1;
+    string user_id = 2;
+}
+
+message AddCommunityParticipantResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message RemoveCommunityParticipantRequest {
+    string community_id = 1;
+    string user_id = 2;
+}
+
+message RemoveCommunityParticipantResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message GetCommunityParticipantRequest {
+    string community_id = 1;
+    string user_id = 2;
+}
+
+message GetCommunityParticipantResponse {
+    bool success = 1;
+    string message = 2;
+    CommunityParticipant participant = 3;
+}
+
+message GetAllCommunityParticipantRequest {
+    string community_id = 1;
+}
+
+message GetAllCommunityParticipantResponse {
+    bool success = 1;
+    string message = 2;
+    repeated CommunityParticipant participants = 3;
+}
+
+message SetRoleRequest {
+    string community_id = 1;
+    string user_id = 2;
+    string role = 3;
+}
+
+message SetRoleResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message CountAllParticipantRequest {
+    string community_id = 1;
+}
+
+message CountAllParticipantResponse {
+    bool success = 1;
+    string message = 2;
+    int32 count = 3;
+}
+
+message CountParticipantByRoleRequest {
+    string community_id = 1;
+    string role = 2;
+}
+
+message CountParticipantByRoleResponse {
+    bool success = 1;
+    string message = 2;
+    int32 count = 3;
+}

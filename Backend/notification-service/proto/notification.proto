@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+package notification;
+
+option go_package = "./proto";
+
+service NotificationService {
+    rpc SendNotification (SendNotificationRequest) returns (SendNotificationResponse);
+    rpc GetNotification (GetNotificationRequest) returns (GetNotificationResponse);
+    rpc DeleteNotification (DeleteNotificationRequest) returns (DeleteNotificationResponse);
+    rpc SetNotificationSetting (SetNotificationSettingRequest) returns (SetNotificationSettingResponse);
+    rpc GetNotificationSetting (GetNotificationSettingRequest) returns (GetNotificationSettingResponse);
+    rpc CreateNotificationSetting (CreateNotificationSettingRequest) returns (CreateNotificationSettingResponse);
+}
+
+message Notification{
+    string id = 1;
+    string content = 2;
+    string sent_at = 3;
+    string type = 4;
+    string item_id = 5;
+}
+
+message NotificationSetting{
+    string user_id = 1;
+    bool is_like = 2;
+    bool is_repost = 3;
+    bool is_follow = 4;
+    bool is_mention = 5;
+    bool is_community = 6;
+}
+
+message SendNotificationRequest{
+    string user_id = 1;
+    string content = 2;
+    string type = 3;
+    string item_id = 4;
+}
+
+message SendNotificationResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message GetNotificationRequest{
+    string user_id = 1;
+}
+
+message GetNotificationResponse{
+    bool success = 1;
+    string message = 2;
+    repeated Notification notification = 3;
+}
+
+message SetNotificationSettingRequest{
+    string user_id = 1;
+    bool is_like = 2;
+    bool is_repost = 3;
+    bool is_follow = 4;
+    bool is_mention = 5;
+    bool is_community = 6;
+}
+
+message SetNotificationSettingResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message GetNotificationSettingRequest{
+    string user_id = 1;
+}
+
+message GetNotificationSettingResponse{
+    bool success = 1;
+    string message = 2;
+    NotificationSetting notification_setting = 3;
+}
+
+message DeleteNotificationRequest{
+    string notification_id = 1;
+}
+
+message DeleteNotificationResponse{
+    bool success = 1;
+    string message = 2;
+}
+
+message CreateNotificationSettingRequest{
+    string user_id = 1;
+}
+
+message CreateNotificationSettingResponse{
+    bool success = 1;
+    string message = 2;
+}
